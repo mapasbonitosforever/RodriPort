@@ -4,7 +4,11 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 
 *A light, always-on desktop widget for Windows 10/11: clock, today's weather, CPU/GPU temperature, memory, load, fans and a daylight curve with golden and blue hours. It is built as a [Rainmeter](https://www.rainmeter.net) skin.*
 
-![RodriPort 1.3](docs/preview-v1.3.png)
+| Desktop con ventiladores y GPU dedicada | Laptop sin ventiladores visibles y con gráficos integrados |
+|---|---|
+| ![RodriPort en un desktop](docs/preview-desktop.png) | ![RodriPort en una laptop](docs/preview-laptop.png) |
+
+*Versión actual: 1.5.1. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
 
 ## Qué muestra
 
@@ -21,6 +25,15 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 **Colores:** verde = bien, ámbar = atención, coral = alto o caliente, celeste = información. En la curva del sol, dorado = hora dorada (sol entre 6° y −4°) e índigo = hora azul (entre −4° y −6°).
 
 **Tipografía:** Bahnschrift, que viene con Windows 10 y 11.
+
+## Se adapta a cada equipo
+
+Hay una sola versión del widget para desktop y laptop. Cada pocos segundos revisa qué sensores reporta el equipo y ajusta lo que muestra:
+
+- **Ventiladores:** muestra solo tantas filas como ventiladores reales haya (hasta 3). Si el equipo no reporta ninguno, la sección Fans desaparece y el widget se acorta. Pasa en muchas laptops, por ejemplo la HP Laptop 15-dw3xxx.
+- **GPU:** con tarjeta dedicada (NVIDIA o AMD) muestra su temperatura. Con gráficos integrados que no tienen sensor de temperatura, como Intel UHD o Iris Xe, la ficha cambia a **GPU load**. El calor de esos gráficos ya está incluido en la CPU temp.
+- **CPU:** reconoce los nombres de sensores de AMD ("Core (Tctl/Tdie)") y de Intel ("CPU Package", "CPU Core #1"), tanto para la temperatura como para la potencia y los GHz.
+- **Batería:** en un desktop sin batería muestra "AC".
 
 ## Cómo funciona
 
@@ -88,7 +101,7 @@ Los archivos que se abren en Windows (`.ini`, `.inc`, `.lua`, `.ps1`, `.cmd`, `.
 
 ## Limitaciones conocidas
 
-- Muchas laptops no reportan la velocidad de los ventiladores (por ejemplo la HP Laptop 15-dw3xxx). En ese caso la sección Fans se oculta sola y el widget queda más corto. Si solo hay porcentaje de control, se muestra eso.
+- Muchas laptops no reportan la velocidad de los ventiladores, y los gráficos integrados no reportan temperatura. El widget lo maneja solo (ver [Se adapta a cada equipo](#se-adapta-a-cada-equipo)), pero esos datos no se pueden obtener en esos equipos.
 - LibreHardwareMonitor necesita permisos de administrador para leer temperaturas. El instalador lo deja arrancando así con cada inicio de sesión.
 - Las etiquetas del widget están en inglés.
 
