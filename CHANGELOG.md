@@ -1,0 +1,38 @@
+# Registro de cambios
+
+## 1.3 — 11 de diciembre de 2026
+- Bahnschrift en todo el widget, con trazos un poco más gruesos para leerlo mejor.
+- Panel un poco más transparente (opacidad 175).
+- Nuevo orden de las fichas: a la izquierda CPU temp y debajo GPU temp; a la derecha Memory y debajo CPU load.
+- Nueva sección **Daylight** al pie:
+  - Curva del sol de hoy con la hora dorada en ámbar y la hora azul en índigo.
+  - Un punto que marca dónde está el sol ahora.
+  - El próximo momento de luz, por ejemplo "Golden hour in 43 min".
+  - Los horarios de hora azul, hora dorada, amanecer y atardecer, de mañana y de tarde.
+- La curva se calcula en el propio widget con `Lat` y `Lon`, sin internet.
+
+## 1.2 — 11 de diciembre de 2026
+- Nuevo **instalador automático** (`Instalar-RodriPort.cmd`):
+  - Instala Rainmeter, LibreHardwareMonitor y el .NET Desktop Runtime si hace falta.
+  - Configura el servidor web de sensores en 0.0.0.0:8085, con arranque minimizado y al iniciar sesión.
+  - Instala y carga el widget, y cierra los widgets de ejemplo de Rainmeter.
+- El nombre "RodriPort" ya no va en negrita. Usa la misma familia que el reloj, y la versión va en un tono más suave.
+
+## 1.1 — 10 de diciembre de 2026
+- Más contraste sobre fondos claros:
+  - El panel es más opaco y tiene un borde claro.
+  - El texto lleva un halo oscuro suave, y las etiquetas y los textos secundarios son más brillantes.
+- Nombre y versión de la app arriba a la izquierda. La ciudad pasa arriba a la derecha y ya no tapa la fecha.
+- Las etiquetas tienen un espaciado entre letras más ajustado.
+- Las flechas de red se ven bien (antes salían como "?").
+- La batería muestra "AC" cuando está conectada.
+
+## 1.0 — 10 de diciembre de 2026
+- Primera versión como skin de Rainmeter:
+  - Hora y fecha.
+  - Clima de Open-Meteo: actual, máxima y mínima, lluvia, sensación térmica, humedad, UV y atardecer.
+  - CPU temp, GPU temp, memoria y carga de CPU, con colores por estado.
+  - Ventiladores.
+  - Disco, batería, red y tiempo encendido.
+- Las temperaturas y los ventiladores vienen del servidor web de LibreHardwareMonitor.
+- Ajustes en `Variables.inc`: ubicación, reloj de 12 o 24 h, colores, umbrales y opacidad.

@@ -1,0 +1,99 @@
+# RodriPort
+
+Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora, el clima del día, la salud del equipo y la luz del día de un vistazo, sobre un panel translúcido que deja ver el fondo de pantalla.
+
+*A light, always-on desktop widget for Windows 10/11: clock, today's weather, CPU/GPU temperature, memory, load, fans and a daylight curve with golden and blue hours. It is built as a [Rainmeter](https://www.rainmeter.net) skin.*
+
+![RodriPort 1.3](docs/preview-v1.3.png)
+
+## Qué muestra
+
+| Sección | Contenido |
+|---|---|
+| **Encabezado** | Nombre y versión, ciudad del clima |
+| **Hora** | Reloj grande (12 o 24 h), fecha y una línea fina que avanza con los segundos |
+| **Clima** | Temperatura actual, condición, máxima y mínima, probabilidad de lluvia, sensación térmica, humedad, índice UV y atardecer |
+| **System** | CPU temp, GPU temp, uso de memoria y carga de CPU, cada uno con su barra |
+| **Fans** | Hasta 3 ventiladores con sus RPM. Oculta los conectores que nunca giran |
+| **Pie** | Disco C:, batería, red (bajada y subida) y tiempo encendido |
+| **Daylight** | Curva del sol de hoy, el próximo momento de luz ("Golden hour in 43 min") y los horarios de hora azul, hora dorada, amanecer y atardecer, de mañana y de tarde |
+
+**Colores:** verde = bien, ámbar = atención, coral = alto o caliente, celeste = información. En la curva del sol, dorado = hora dorada (sol entre 6° y −4°) e índigo = hora azul (entre −4° y −6°).
+
+**Tipografía:** Bahnschrift, que viene con Windows 10 y 11.
+
+## Cómo funciona
+
+- **Rainmeter** dibuja el widget. Consume pocos MB de memoria y casi nada de CPU.
+- **LibreHardwareMonitor** lee las temperaturas y los ventiladores y los publica en `http://localhost:8085/data.json`. Windows no da estas lecturas directamente.
+- **Open-Meteo** da el clima. Es gratis y no necesita cuenta ni clave. Se actualiza cada 15 minutos.
+- Memoria, carga, disco, batería, red y tiempo encendido vienen de Rainmeter.
+- La curva del sol se calcula en el propio widget, con la latitud y longitud configuradas. No usa internet.
+
+## Instalación
+
+### Opción 1: instalador automático (recomendado)
+
+1. Descarga [`dist/RodriPort-Instalador-1.3.zip`](dist/RodriPort-Instalador-1.3.zip) y descomprímelo.
+2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
+
+El instalador:
+- Instala Rainmeter con `winget`, o desde su página de GitHub si no hay `winget`.
+- Descarga la última versión de LibreHardwareMonitor en `C:\Program Files\RodriPort\LibreHardwareMonitor`.
+- Instala el .NET Desktop Runtime solo si esa versión lo necesita.
+- Configura LibreHardwareMonitor: servidor web en `0.0.0.0:8085`, minimizado en la bandeja y arranque con Windows mediante la tarea programada `LibreHardwareMonitor`.
+- Copia el widget, lo carga y cierra los widgets de ejemplo de Rainmeter.
+
+Se puede ejecutar varias veces sin problema, porque salta lo que ya está instalado. El registro queda en `%TEMP%\RodriPort-install.log`.
+
+### Opción 2: solo el widget
+
+Si ya tienes Rainmeter y LibreHardwareMonitor:
+
+1. Haz doble clic en [`dist/RodriPort_1.3.rmskin`](dist/RodriPort_1.3.rmskin).
+2. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
+
+## Configuración
+
+Haz clic derecho en el widget → **Edit settings**. Eso abre `@Resources\Variables.inc`. Guarda los cambios y luego haz clic derecho → **Refresh skin**.
+
+| Ajuste | Por defecto | Para qué sirve |
+|---|---|---|
+| `Lat`, `Lon`, `PlaceName` | Ciudad de Panamá | Ubicación del clima y de la curva del sol |
+| `ClockHours` | `12` | Reloj de 12 o 24 horas |
+| `BgColor` | `14,16,22,175` | Color del panel. El último número es la opacidad: 0 es transparente y 255 es sólido |
+| `FontDisplay`, `FontText` | `Bahnschrift` | Tipografía |
+| `CpuTempWarm` / `CpuTempHot` | `75` / `90` | Temperaturas en °C a las que la CPU pasa a ámbar y a coral |
+| `GpuTempWarm` / `GpuTempHot` | `72` / `85` | Lo mismo para la GPU |
+| `RamWarm`, `LoadWarm`, `DiskWarm`… | varios | Umbrales de color de memoria, carga y disco |
+| `FanMaxRPM` | `5000` | RPM a las que la barra de un ventilador se llena |
+| `LHMPort` | `8085` | Puerto del servidor de LibreHardwareMonitor |
+
+Con clic derecho en el widget → **Settings** también puedes cambiar la posición ("On desktop" o "Topmost"), la transparencia general y hacer que los clics lo atraviesen.
+
+## Estructura del repositorio
+
+```
+skin/RodriPort/            el widget (fuente)
+  RodriPort.ini            diseño y medidas (UTF-16 LE)
+  @Resources/Variables.inc ajustes del usuario (UTF-16 LE)
+  @Resources/RodriPort.lua lógica: sensores, clima, colores, curva solar (ASCII)
+installer/                 instalador para Windows (PowerShell 5.1)
+tools/build.py             genera dist/*.rmskin y dist/*.zip
+dist/                      archivos listos para descargar
+docs/                      imágenes
+```
+
+Para publicar una versión nueva, sube `AppVersion` en `RodriPort.ini`, ejecuta `python tools/build.py` y agrega la entrada en [CHANGELOG.md](CHANGELOG.md).
+
+## Limitaciones conocidas
+
+- Muchas laptops no reportan la velocidad de los ventiladores. En ese caso la sección Fans dice "No fan sensors reported", o muestra el porcentaje de control si es lo único disponible.
+- LibreHardwareMonitor necesita permisos de administrador para leer temperaturas. El instalador lo deja arrancando así con cada inicio de sesión.
+- Las etiquetas del widget están en inglés.
+
+## Créditos
+
+- [Rainmeter](https://github.com/rainmeter/rainmeter) (GPL-2.0)
+- [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0). No viene incluido: el instalador lo descarga desde su página oficial.
+- Datos del clima: [Open-Meteo](https://open-meteo.com) (CC BY 4.0)

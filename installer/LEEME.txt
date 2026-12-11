@@ -1,0 +1,15 @@
+﻿RodriPort - instalador
+
+1. Descomprime esta carpeta (por ejemplo en Dropbox\2026\Rodrigo\Apps\RodriPort).
+2. Doble clic en Instalar-RodriPort.cmd y acepta el permiso de administrador.
+3. Espera a que diga "Listo". Tarda unos minutos la primera vez.
+
+Que instala:
+- Rainmeter (motor de widgets).
+- LibreHardwareMonitor (lee temperaturas y ventiladores), en C:\Program Files\RodriPort\LibreHardwareMonitor,
+  con el servidor web activado (0.0.0.0, puerto 8085), minimizado en la bandeja y arranque con Windows.
+- .NET Desktop Runtime, solo si LibreHardwareMonitor lo necesita.
+- El widget RodriPort, y cierra los widgets de ejemplo de Rainmeter.
+
+Se puede ejecutar de nuevo sin problema: salta lo que ya esta instalado.
+Si algo falla, el registro queda en %TEMP%\RodriPort-install.log
