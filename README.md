@@ -84,7 +84,7 @@ dist/                      archivos listos para descargar
 docs/                      imágenes
 ```
 
-Para publicar una versión nueva, sube `AppVersion` en `RodriPort.ini`, ejecuta `python tools/build.py` y agrega la entrada en [CHANGELOG.md](CHANGELOG.md).
+Los archivos que se abren en Windows (`.ini`, `.inc`, `.lua`, `.ps1`, `.cmd`, `.txt`) usan saltos de línea de Windows (CRLF); `.gitattributes` los mantiene así. Para publicar una versión nueva, sube `AppVersion` en `RodriPort.ini`, ejecuta `python tools/build.py` y agrega la entrada en [CHANGELOG.md](CHANGELOG.md).
 
 ## Limitaciones conocidas
 
@@ -97,3 +97,7 @@ Para publicar una versión nueva, sube `AppVersion` en `RodriPort.ini`, ejecuta 
 - [Rainmeter](https://github.com/rainmeter/rainmeter) (GPL-2.0)
 - [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (MPL-2.0). No viene incluido: el instalador lo descarga desde su página oficial.
 - Datos del clima: [Open-Meteo](https://open-meteo.com) (CC BY 4.0)
+
+## Licencia
+
+RodriPort se publica bajo la [licencia MIT](LICENSE): puedes usarlo, modificarlo y compartirlo libremente, manteniendo el aviso de copyright.

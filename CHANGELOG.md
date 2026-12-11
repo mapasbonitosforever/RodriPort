@@ -10,6 +10,8 @@
   - El próximo momento de luz, por ejemplo "Golden hour in 43 min".
   - Los horarios de hora azul, hora dorada, amanecer y atardecer, de mañana y de tarde.
 - La curva se calcula en el propio widget con `Lat` y `Lon`, sin internet.
+- Los archivos de texto usan saltos de línea de Windows de forma uniforme. Antes `Variables.inc` y `LEEME.txt` mezclaban formatos y el Bloc de notas mostraba avisos.
+- Licencia MIT.
 
 ## 1.2 — 11 de diciembre de 2026
 - Nuevo **instalador automático** (`Instalar-RodriPort.cmd`):
