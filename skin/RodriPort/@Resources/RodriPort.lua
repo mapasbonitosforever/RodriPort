@@ -138,7 +138,7 @@ function ParseSensors()
         if not isIGpu or not gpuLoad then gpuLoad = v; gpuIntegrated = isIGpu end
       elseif typ == 'Power' and isCpu and (text == 'Package' or text == 'CPU Package') then
         cpuPower = v
-      elseif typ == 'Clock' and isCpu and (text:find('^Core #') or text:find('^Cores')) then
+      elseif typ == 'Clock' and isCpu and (text:find('Core #') or text:find('^Cores')) then
         if not cpuClock or v > cpuClock then cpuClock = v end
       elseif typ == 'Fan' then
         if v > (fanPeak[sid] or 0) then fanPeak[sid] = v end

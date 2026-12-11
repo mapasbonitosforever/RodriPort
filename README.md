@@ -34,7 +34,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 
 ### Opción 1: instalador automático (recomendado)
 
-1. Descarga [`dist/RodriPort-Instalador-1.5.zip`](dist/RodriPort-Instalador-1.5.zip) y descomprímelo.
+1. Descarga [`dist/RodriPort-Instalador-1.5.1.zip`](dist/RodriPort-Instalador-1.5.1.zip) y descomprímelo.
 2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
 
 El instalador:
@@ -50,7 +50,7 @@ Se puede ejecutar varias veces sin problema, porque salta lo que ya está instal
 
 Si ya tienes Rainmeter y LibreHardwareMonitor:
 
-1. Haz doble clic en [`dist/RodriPort_1.5.rmskin`](dist/RodriPort_1.5.rmskin).
+1. Haz doble clic en [`dist/RodriPort_1.5.1.rmskin`](dist/RodriPort_1.5.1.rmskin).
 2. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
 
 ## Configuración

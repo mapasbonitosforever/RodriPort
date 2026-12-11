@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 1.5.1 — 11 de diciembre de 2026
+- La velocidad de la CPU (GHz) ahora también se lee en procesadores Intel, cuyos sensores se llaman "CPU Core #1" en lugar de "Core #1".
+
 ## 1.5 — 11 de diciembre de 2026
 - Si la GPU no reporta temperatura, que es lo normal en gráficos integrados como Intel Iris Xe, la ficha muestra **GPU load** (uso de la GPU) en lugar de quedarse en "--".
 
