@@ -14,7 +14,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 | **Hora** | Reloj grande (12 o 24 h), fecha y una línea fina que avanza con los segundos |
 | **Clima** | Temperatura actual, condición, máxima y mínima, probabilidad de lluvia, sensación térmica, humedad, índice UV y atardecer |
 | **System** | CPU temp, GPU temp, uso de memoria y carga de CPU, cada uno con su barra |
-| **Fans** | Hasta 3 ventiladores con sus RPM. Oculta los conectores que nunca giran |
+| **Fans** | Hasta 3 ventiladores con sus RPM. Oculta los conectores que nunca giran, y toda la sección si el equipo no reporta ventiladores |
 | **Pie** | Disco C:, batería, red (bajada y subida) y tiempo encendido |
 | **Daylight** | Curva del sol de hoy, el próximo momento de luz ("Golden hour in 43 min") y los horarios de hora azul, hora dorada, amanecer y atardecer, de mañana y de tarde |
 
@@ -34,7 +34,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 
 ### Opción 1: instalador automático (recomendado)
 
-1. Descarga [`dist/RodriPort-Instalador-1.3.zip`](dist/RodriPort-Instalador-1.3.zip) y descomprímelo.
+1. Descarga [`dist/RodriPort-Instalador-1.4.zip`](dist/RodriPort-Instalador-1.4.zip) y descomprímelo.
 2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
 
 El instalador:
@@ -50,7 +50,7 @@ Se puede ejecutar varias veces sin problema, porque salta lo que ya está instal
 
 Si ya tienes Rainmeter y LibreHardwareMonitor:
 
-1. Haz doble clic en [`dist/RodriPort_1.3.rmskin`](dist/RodriPort_1.3.rmskin).
+1. Haz doble clic en [`dist/RodriPort_1.4.rmskin`](dist/RodriPort_1.4.rmskin).
 2. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
 
 ## Configuración
@@ -88,7 +88,7 @@ Los archivos que se abren en Windows (`.ini`, `.inc`, `.lua`, `.ps1`, `.cmd`, `.
 
 ## Limitaciones conocidas
 
-- Muchas laptops no reportan la velocidad de los ventiladores. En ese caso la sección Fans dice "No fan sensors reported", o muestra el porcentaje de control si es lo único disponible.
+- Muchas laptops no reportan la velocidad de los ventiladores (por ejemplo la HP Laptop 15-dw3xxx). En ese caso la sección Fans se oculta sola y el widget queda más corto. Si solo hay porcentaje de control, se muestra eso.
 - LibreHardwareMonitor necesita permisos de administrador para leer temperaturas. El instalador lo deja arrancando así con cada inicio de sesión.
 - Las etiquetas del widget están en inglés.
 

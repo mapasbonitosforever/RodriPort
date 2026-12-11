@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 1.4 — 11 de diciembre de 2026
+- La sección **Fans** muestra solo tantas filas como ventiladores haya.
+- Si el equipo no reporta ventiladores, la sección desaparece y el widget se acorta. Pasa en muchas laptops, por ejemplo la HP Laptop 15-dw3xxx.
+
 ## 1.3 — 11 de diciembre de 2026
 - Bahnschrift en todo el widget, con trazos un poco más gruesos para leerlo mejor.
 - Panel un poco más transparente (opacidad 175).

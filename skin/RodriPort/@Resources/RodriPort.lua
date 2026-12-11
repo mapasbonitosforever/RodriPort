@@ -95,6 +95,19 @@ local CPU_TEMP_PRIORITY = {
   ['Core (Tctl)']=5, ['Tdie']=6, ['Tctl']=7, ['Core Max']=8, ['Core Average']=9,
 }
 
+-- Show only as many fan rows as there are fans; with none, hide the section and move everything below it up.
+local fanRowsShown = -1
+local function setFanRows(n)
+  if n == fanRowsShown then return end
+  fanRowsShown = n
+  for i = 1, 3 do
+    SKIN:Bang(i <= n and '!ShowMeterGroup' or '!HideMeterGroup', 'FanRow' .. i)
+  end
+  SKIN:Bang(n > 0 and '!ShowMeterGroup' or '!HideMeterGroup', 'FanHead')
+  set('FanShift', n == 0 and 100 or (3 - n) * 26)
+  SKIN:Bang('!UpdateMeter', '*'); SKIN:Bang('!Redraw')
+end
+
 function ParseSensors()
   local raw = SKIN:GetMeasure('MeasureLHM'):GetStringValue()
   local cpuT, cpuRank, cpuTMax = nil, 99, nil
@@ -183,10 +196,13 @@ function ParseSensors()
       set('Fan'..i..'Text', ''); set('Fan'..i..'Bar', 0.01); set('Fan'..i..'Color', SKIN:GetVariable('Track'))
     end
   end
+  local shown = math.min(#list > 0 and #list or #controls, 3)
+  setFanRows(shown)
 end
 
 function SensorsOffline()
   sensorsOnline = false
+  setFanRows(1)   -- one row for the 'start LibreHardwareMonitor' hint
   local low = SKIN:GetVariable('TextLow')
   for _, k in ipairs({'CpuTemp', 'GpuTemp'}) do
     set(k..'Text', '--'); set(k..'Color', low); set(k..'Bar', 1); set(k..'Sub', 'No sensor data')
