@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 1.6 — 11 de diciembre de 2026
+- Nuevo orden de las fichas de System: arriba CPU temp y CPU load, una al lado de la otra; abajo Memory a la izquierda y GPU a la derecha.
+
 ## 1.5.1 — 11 de diciembre de 2026
 - La velocidad de la CPU (GHz) ahora también se lee en procesadores Intel, cuyos sensores se llaman "CPU Core #1" en lugar de "Core #1".
 
