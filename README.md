@@ -13,7 +13,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 | **Encabezado** | Nombre y versión, ciudad del clima |
 | **Hora** | Reloj grande (12 o 24 h), fecha y una línea fina que avanza con los segundos |
 | **Clima** | Temperatura actual, condición, máxima y mínima, probabilidad de lluvia, sensación térmica, humedad, índice UV y atardecer |
-| **System** | CPU temp, GPU temp, uso de memoria y carga de CPU, cada uno con su barra |
+| **System** | CPU temp, GPU temp (o uso de GPU si no reporta temperatura), uso de memoria y carga de CPU, cada uno con su barra |
 | **Fans** | Hasta 3 ventiladores con sus RPM. Oculta los conectores que nunca giran, y toda la sección si el equipo no reporta ventiladores |
 | **Pie** | Disco C:, batería, red (bajada y subida) y tiempo encendido |
 | **Daylight** | Curva del sol de hoy, el próximo momento de luz ("Golden hour in 43 min") y los horarios de hora azul, hora dorada, amanecer y atardecer, de mañana y de tarde |
@@ -34,7 +34,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 
 ### Opción 1: instalador automático (recomendado)
 
-1. Descarga [`dist/RodriPort-Instalador-1.4.zip`](dist/RodriPort-Instalador-1.4.zip) y descomprímelo.
+1. Descarga [`dist/RodriPort-Instalador-1.5.zip`](dist/RodriPort-Instalador-1.5.zip) y descomprímelo.
 2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
 
 El instalador:
@@ -50,7 +50,7 @@ Se puede ejecutar varias veces sin problema, porque salta lo que ya está instal
 
 Si ya tienes Rainmeter y LibreHardwareMonitor:
 
-1. Haz doble clic en [`dist/RodriPort_1.4.rmskin`](dist/RodriPort_1.4.rmskin).
+1. Haz doble clic en [`dist/RodriPort_1.5.rmskin`](dist/RodriPort_1.5.rmskin).
 2. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
 
 ## Configuración

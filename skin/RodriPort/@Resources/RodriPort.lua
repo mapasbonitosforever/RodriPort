@@ -112,6 +112,7 @@ function ParseSensors()
   local raw = SKIN:GetMeasure('MeasureLHM'):GetStringValue()
   local cpuT, cpuRank, cpuTMax = nil, 99, nil
   local gpuT, gpuLoad, cpuPower, cpuClock = nil, nil, nil, nil
+  local gpuIntegrated = false
   local fans, controls = {}, {}
 
   local pos, found = 1, 0
@@ -134,7 +135,7 @@ function ParseSensors()
       elseif typ == 'Temperature' and isGpu and (text == 'GPU Core' or text == 'GPU Hot Spot' and not gpuT) then
         if not isIGpu or not gpuT then gpuT = v end
       elseif typ == 'Load' and isGpu and (text == 'GPU Core' or text == 'D3D 3D') then
-        if not isIGpu or not gpuLoad then gpuLoad = v end
+        if not isIGpu or not gpuLoad then gpuLoad = v; gpuIntegrated = isIGpu end
       elseif typ == 'Power' and isCpu and (text == 'Package' or text == 'CPU Package') then
         cpuPower = v
       elseif typ == 'Clock' and isCpu and (text:find('^Core #') or text:find('^Cores')) then
@@ -166,11 +167,25 @@ function ParseSensors()
   if cpuClock then sub[#sub+1] = string.format('%.1f GHz', cpuClock / 1000) end
   set('CpuTempSub', #sub > 0 and table.concat(sub, '  ' .. DOT .. '  ') or 'Package')
 
-  -- GPU temperature
-  set('GpuTempText', gpuT and string.format('%.0f', gpuT) .. DEG or '--')
-  set('GpuTempColor', stateColor(gpuT, var('GpuTempWarm'), var('GpuTempHot')))
-  set('GpuTempBar', gpuT and clamp((gpuT - 25) / 75 * 100, 1, 100) or 1)
-  set('GpuTempSub', gpuLoad and string.format('Load %.0f%%', gpuLoad) or (gpuT and 'Core' or 'No GPU sensor'))
+  -- GPU: temperature when the GPU reports one; integrated graphics (e.g. Intel Iris Xe)
+  -- usually only report load, so the tile switches to GPU load.
+  if gpuT then
+    set('GpuLabel', 'GPU temp')
+    set('GpuTempText', string.format('%.0f', gpuT) .. DEG)
+    set('GpuTempColor', stateColor(gpuT, var('GpuTempWarm'), var('GpuTempHot')))
+    set('GpuTempBar', clamp((gpuT - 25) / 75 * 100, 1, 100))
+    set('GpuTempSub', gpuLoad and string.format('Load %.0f%%', gpuLoad) or 'Core')
+  elseif gpuLoad then
+    set('GpuLabel', 'GPU load')
+    set('GpuTempText', string.format('%.0f%%', gpuLoad))
+    set('GpuTempColor', stateColor(gpuLoad, var('LoadWarm'), var('LoadHot')))
+    set('GpuTempBar', clamp(gpuLoad, 1, 100))
+    set('GpuTempSub', gpuIntegrated and 'Integrated graphics' or 'No temp sensor')
+  else
+    set('GpuLabel', 'GPU')
+    set('GpuTempText', '--'); set('GpuTempColor', SKIN:GetVariable('TextLow')); set('GpuTempBar', 1)
+    set('GpuTempSub', 'No GPU sensor')
+  end
 
   -- Fans: prefer RPM sensors, skip headers that never spun; fall back to duty %.
   local list = {}

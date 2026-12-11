@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 1.5 — 11 de diciembre de 2026
+- Si la GPU no reporta temperatura, que es lo normal en gráficos integrados como Intel Iris Xe, la ficha muestra **GPU load** (uso de la GPU) en lugar de quedarse en "--".
+
 ## 1.4 — 11 de diciembre de 2026
 - La sección **Fans** muestra solo tantas filas como ventiladores haya.
 - Si el equipo no reporta ventiladores, la sección desaparece y el widget se acorta. Pasa en muchas laptops, por ejemplo la HP Laptop 15-dw3xxx.
