@@ -3,6 +3,7 @@
 local V = {}          -- values pushed to the skin as variables
 local fanPeak = {}    -- highest RPM seen per fan sensor (hides unplugged fan headers)
 local sensorsOnline = false
+local ticks = 0
 
 local function var(name) return tonumber(SKIN:GetVariable(name)) end
 local function set(name, value) SKIN:Bang('!SetVariable', name, tostring(value)) end
@@ -288,6 +289,9 @@ function Update()
   local d, hh = math.floor(up / 86400), math.floor(up % 86400 / 3600)
   set('UpText', d > 0 and string.format('%dd %dh', d, hh) or string.format('%dh %dm', hh, math.floor(up % 3600 / 60)))
   UpdateSun()
+  ticks = ticks + 1
+  if ticks % 3 == 1 then ReadTop() end
+  if ticks == 3 then SyncStartupMenu() end
   return 0
 end
 
@@ -437,4 +441,76 @@ function UpdateSun()
     text, color = 'Sunrise tomorrow ' .. clockText(Sun.rise + 86400), SKIN:GetVariable('TextMid')
   end
   set('SunNext', text); set('SunNextColor', color)
+end
+
+-- ---------------------------------------------------------------- top processes
+-- The installer's helper (top.ps1) writes %ProgramData%\RodriPort\top.txt every 3 seconds.
+local function clearProcs(msg)
+  for k = 1, 5 do
+    set('Proc'..k..'Name', k == 1 and msg or ''); set('Proc'..k..'Cpu', ''); set('Proc'..k..'Ram', '')
+  end
+  set('ProcTotCpu', ''); set('ProcTotRam', '')
+end
+
+function ReadTop()
+  if var('ShowProcesses') ~= 1 then return end
+  local path = (os.getenv('ProgramData') or 'C:\\ProgramData') .. '\\RodriPort\\top.txt'
+  local f = io.open(path, 'r')
+  if not f then return clearProcs('Process list needs the RodriPort installer') end
+  local stamp, rows, sum = nil, {}, nil
+  for line in f:lines() do
+    local tag, a, b, c = line:match('^(%a)|([^|]*)|?([^|]*)|?([^|]*)')
+    if tag == 'T' then stamp = tonumber(a)
+    elseif tag == 'P' then rows[#rows + 1] = { name = a, cpu = tonumber(b) or 0, ram = tonumber(c) or 0 }
+    elseif tag == 'S' then sum = { cpu = tonumber(a) or 0, ram = tonumber(b) or 0 } end
+  end
+  f:close()
+  if not stamp or os.time() - stamp > 20 then return clearProcs('Waiting for process data' .. ELL) end
+  for k = 1, 5 do
+    local r = rows[k]
+    if r then
+      local name = #r.name > 26 and (r.name:sub(1, 25) .. ELL) or r.name
+      set('Proc'..k..'Name', name)
+      set('Proc'..k..'Cpu', string.format('%.1f%%', r.cpu))
+      set('Proc'..k..'Ram', string.format('%.1f%%', r.ram))
+      set('Proc'..k..'CpuColor', r.cpu >= 1 and stateColor(r.cpu, 25, 50) or SKIN:GetVariable('TextHi'))
+    else
+      set('Proc'..k..'Name', ''); set('Proc'..k..'Cpu', ''); set('Proc'..k..'Ram', '')
+    end
+  end
+  if sum then
+    set('ProcTotCpu', string.format('%.1f%%', sum.cpu)); set('ProcTotRam', string.format('%.1f%%', sum.ram))
+  end
+end
+
+-- ---------------------------------------------------------------- right-click menu toggles
+local MENU_START_ON  = 'Start with Windows: on (click to turn off)'
+local MENU_START_OFF = 'Start with Windows: off (click to turn on)'
+
+local function startupOn()
+  return SKIN:GetMeasure('MeasureStartupReg'):GetStringValue() ~= ''
+end
+
+-- Keeps the menu text in step with the real setting; the menu is read when the skin loads.
+function SyncStartupMenu()
+  local want = startupOn() and MENU_START_ON or MENU_START_OFF
+  if want ~= SKIN:GetVariable('MenuStartup') then
+    SKIN:Bang('!WriteKeyValue', 'Variables', 'MenuStartup', want, SKIN:GetVariable('CURRENTPATH') .. '@Resources\\Variables.inc')
+    SKIN:Bang('!Refresh')
+  end
+end
+
+function ToggleStartup()
+  SKIN:Bang('!SetVariable', 'StartupNext', startupOn() and 'off' or 'on')
+  SKIN:Bang('!UpdateMeasure', 'MeasureStartupCmd')
+  SKIN:Bang('!CommandMeasure', 'MeasureStartupCmd', 'Run')
+end
+
+function ToggleProcesses()
+  local show = var('ShowProcesses') == 1 and 0 or 1
+  local file = SKIN:GetVariable('CURRENTPATH') .. '@Resources\\Variables.inc'
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'ShowProcesses', tostring(show), file)
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'MenuProcesses',
+    show == 1 and 'Processes: shown (click to hide)' or 'Processes: hidden (click to show)', file)
+  SKIN:Bang('!Refresh')
 end

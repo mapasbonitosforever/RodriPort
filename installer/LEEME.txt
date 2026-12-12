@@ -10,6 +10,9 @@ Que instala:
   con el servidor web activado (0.0.0.0, puerto 8085), minimizado en la bandeja y arranque con Windows.
 - .NET Desktop Runtime, solo si LibreHardwareMonitor lo necesita.
 - El widget RodriPort, y cierra los widgets de ejemplo de Rainmeter.
+- Icono de RodriPort en el menu Inicio y el escritorio, y arranque con Windows
+  (se apaga con clic derecho en el widget > Start with Windows).
+- Un ayudante que mide los 5 procesos mas activos para la seccion Processes.
 
 Se puede ejecutar de nuevo sin problema: salta lo que ya esta instalado.
 Si algo falla, el registro queda en %TEMP%\RodriPort-install.log

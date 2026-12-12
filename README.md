@@ -8,7 +8,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 |---|---|
 | ![RodriPort en un desktop](docs/preview-desktop.png) | ![RodriPort en una laptop](docs/preview-laptop.png) |
 
-*Versión actual: 1.6. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
+*Versión actual: 1.7. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
 
 ## Qué muestra
 
@@ -18,6 +18,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 | **Hora** | Reloj grande (12 o 24 h), fecha y una línea fina que avanza con los segundos |
 | **Clima** | Temperatura actual, condición, máxima y mínima, probabilidad de lluvia, sensación térmica, humedad, índice UV y atardecer |
 | **System** | Arriba CPU temp y CPU load; abajo memoria y GPU temp (o uso de GPU si no reporta temperatura). Cada uno con su barra |
+| **Processes** | Los 5 programas más activos con su % de CPU y de RAM, y el total de los cinco. Se puede ocultar desde el menú |
 | **Fans** | Hasta 3 ventiladores con sus RPM. Oculta los conectores que nunca giran, y toda la sección si el equipo no reporta ventiladores |
 | **Pie** | Disco C:, batería, red (bajada y subida) y tiempo encendido |
 | **Daylight** | Curva del sol de hoy, el próximo momento de luz ("Golden hour in 43 min") y los horarios de hora azul, hora dorada, amanecer y atardecer, de mañana y de tarde |
@@ -47,7 +48,7 @@ Hay una sola versión del widget para desktop y laptop. Cada pocos segundos revi
 
 ### Opción 1: instalador automático (recomendado)
 
-1. Descarga [`dist/RodriPort-Instalador-1.6.zip`](dist/RodriPort-Instalador-1.6.zip) y descomprímelo.
+1. Descarga [`dist/RodriPort-Instalador-1.7.zip`](dist/RodriPort-Instalador-1.7.zip) y descomprímelo.
 2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
 
 El instalador:
@@ -56,6 +57,10 @@ El instalador:
 - Instala el .NET Desktop Runtime solo si esa versión lo necesita.
 - Configura LibreHardwareMonitor: servidor web en `0.0.0.0:8085`, minimizado en la bandeja y arranque con Windows mediante la tarea programada `LibreHardwareMonitor`.
 - Copia el widget, lo carga y cierra los widgets de ejemplo de Rainmeter.
+- Crea accesos directos con el ícono de RodriPort en el menú Inicio y en el escritorio, y lo deja arrancando con Windows.
+- Instala en `C:\Program Files\RodriPort` dos ayudantes que mantiene la tarea programada (revisa cada 2 minutos):
+  - `start-lhm.vbs` vuelve a abrir LibreHardwareMonitor si se cerró.
+  - `top.ps1` mide los procesos cada 3 segundos para la sección Processes. Usa poca memoria y casi nada de CPU.
 
 Se puede ejecutar varias veces sin problema, porque salta lo que ya está instalado. El registro queda en `%TEMP%\RodriPort-install.log`.
 
@@ -63,8 +68,19 @@ Se puede ejecutar varias veces sin problema, porque salta lo que ya está instal
 
 Si ya tienes Rainmeter y LibreHardwareMonitor:
 
-1. Haz doble clic en [`dist/RodriPort_1.6.rmskin`](dist/RodriPort_1.6.rmskin).
-2. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
+1. Haz doble clic en [`dist/RodriPort_1.7.rmskin`](dist/RodriPort_1.7.rmskin).
+2. La sección Processes, el ícono y el arranque con Windows necesitan el instalador. Sin él, el widget funciona y la sección Processes avisa que falta.
+3. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
+
+## Menú de clic derecho
+
+| Opción | Qué hace |
+|---|---|
+| **Start with Windows: on / off** | Arranca RodriPort, o no, al iniciar sesión |
+| **Processes: shown / hidden** | Muestra u oculta la sección de procesos |
+| **Refresh weather now** | Actualiza el clima ya |
+| **Open sensor page** | Abre la página de LibreHardwareMonitor |
+| **Edit settings** | Abre `Variables.inc` |
 
 ## Configuración
 

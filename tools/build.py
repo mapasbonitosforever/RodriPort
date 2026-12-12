@@ -59,7 +59,7 @@ def build_installer(v):
     out = os.path.join(DIST, f'RodriPort-Instalador-{v}.zip')
     top = 'RodriPort-Instalador'
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
-        for f in ('Instalar-RodriPort.cmd', 'install.ps1', 'LEEME.txt'):
+        for f in sorted(os.listdir(INSTALLER)):
             z.write(os.path.join(INSTALLER, f), f'{top}/{f}')
         add_tree(z, SKIN, f'{top}/skin/RodriPort')
     return out

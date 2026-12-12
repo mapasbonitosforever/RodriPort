@@ -11,3 +11,5 @@
 *.cmd text eol=crlf
 *.lua text eol=crlf
 *.txt text eol=crlf
+*.vbs text eol=crlf
+*.ico binary

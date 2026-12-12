@@ -20,6 +20,7 @@ $LhmDir     = Join-Path $env:ProgramFiles 'RodriPort\LibreHardwareMonitor'
 $LhmPort    = 8085
 $TaskName   = 'LibreHardwareMonitor'   # same name LHM's own "Run On Windows Startup" uses
 $RmExe      = Join-Path $env:ProgramFiles 'Rainmeter\Rainmeter.exe'
+$AppDir     = Join-Path $env:ProgramFiles 'RodriPort'
 $GhHeaders  = @{ 'User-Agent' = 'RodriPort-Installer' }
 
 Start-Transcript -Path (Join-Path $env:TEMP 'RodriPort-install.log') -Force | Out-Null
@@ -172,13 +173,26 @@ foreach ($k in $wanted.Keys) {
 $cfg.Save($cfgPath)
 Ok "Ajustes guardados en $cfgPath"
 
-$action    = New-ScheduledTaskAction -Execute $LhmExe -WorkingDirectory $LhmDir
+# The task runs a tiny launcher at logon and every 2 minutes. It starts LHM and the process-list
+# helper (top.ps1) only if they aren't running, so they come back after a slow logon, a crash,
+# or someone closing them.
+New-Item -ItemType Directory -Force -Path $AppDir | Out-Null
+foreach ($f in 'start-lhm.vbs', 'top.ps1', 'open-rodriport.vbs') { Copy-Item (Join-Path $Here $f) (Join-Path $AppDir $f) -Force }
+$launcher = Join-Path $AppDir 'start-lhm.vbs'
+$topScript = Join-Path $AppDir 'top.ps1'
+# Restart the process-list helper so an updated top.ps1 takes effect
+Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe'" | Where-Object { $_.CommandLine -like '*RodriPort\top.ps1*' } |
+  ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+$action    = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\wscript.exe" -Argument "`"$launcher`" `"$LhmExe`" `"$topScript`"" -WorkingDirectory $LhmDir
 $trigger   = New-ScheduledTaskTrigger -AtLogOn -User $DesktopUser
+$trigger.Delay = 'PT15S'
+$trigger.Repetition = (New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 2)).Repetition
 $principal = New-ScheduledTaskPrincipal -UserId $DesktopUser -LogonType Interactive -RunLevel Highest
-$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -ExecutionTimeLimit ([TimeSpan]::Zero)
+$settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable `
+  -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Minutes 1)
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings `
   -Description 'Starts LibreHardwareMonitor on Windows startup.' -Force | Out-Null
-Ok "Arranca con Windows (tarea programada '$TaskName', usuario $DesktopUser)"
+Ok "Arranca con Windows y se revisa cada 2 minutos (tarea programada '$TaskName', usuario $DesktopUser)"
 
 Start-ScheduledTask -TaskName $TaskName
 $web = $false
@@ -226,6 +240,33 @@ foreach ($c in 'illustro\Welcome', 'illustro\Clock', 'illustro\System', 'illustr
 }
 & $RmExe '!ActivateConfig' 'RodriPort' 'RodriPort.ini'
 Ok 'RodriPort cargado en el escritorio'
+
+# ------------------------------------------------------------ 6. Icon, shortcuts, start with Windows
+Step 'Icono, accesos directos y arranque con Windows'
+$icon = Join-Path $AppDir 'RodriPort.ico'
+Copy-Item (Join-Path $SkinSource '@Resources\RodriPort.ico') $icon -Force
+$opener = Join-Path $AppDir 'open-rodriport.vbs'
+$wscript = "$env:SystemRoot\System32\wscript.exe"
+$shell = New-Object -ComObject WScript.Shell
+foreach ($p in @(@{ Dir = [Environment]::GetFolderPath('Programs'); Note = 'menu Inicio' },
+                 @{ Dir = [Environment]::GetFolderPath('Desktop');  Note = 'escritorio' })) {
+  $lnk = $shell.CreateShortcut((Join-Path $p.Dir 'RodriPort.lnk'))
+  $lnk.TargetPath = $wscript
+  $lnk.Arguments = "`"$opener`" `"$RmExe`""
+  $lnk.WorkingDirectory = $AppDir
+  $lnk.IconLocation = "$icon,0"
+  $lnk.Description = 'RodriPort: hora, clima, temperaturas y luz del dia'
+  $lnk.Save()
+  Ok "Acceso directo en $($p.Note)"
+}
+# Start with Windows: one entry in the user's Run key, which the widget's menu can turn on and off.
+# Rainmeter's own startup shortcut is removed so that turning it off really works.
+$oldLnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'RodriPort.lnk'
+if (Test-Path $oldLnk) { Remove-Item $oldLnk -Force }
+$rmStartup = Join-Path ([Environment]::GetFolderPath('Startup')) 'Rainmeter.lnk'
+if (Test-Path $rmStartup) { Remove-Item $rmStartup -Force }
+Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'RodriPort' -Value "`"$wscript`" `"$opener`" `"$RmExe`""
+Ok 'Arranca con Windows (se puede apagar con clic derecho en el widget)'
 
 Write-Host ''
 Write-Host 'Listo. Arrastra el widget a donde quieras; clic derecho para mas opciones.' -ForegroundColor Green

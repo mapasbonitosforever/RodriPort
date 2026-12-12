@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 1.7 — 12 de diciembre de 2026
+- Nueva sección **Processes**: los 5 programas más activos, con su % de CPU y de RAM y el total de los cinco. Agrupa las ventanas de un mismo programa (por ejemplo, todas las de Chrome) y muestra su nombre legible.
+- Menú de clic derecho con dos interruptores:
+  - **Start with Windows**: arrancar o no RodriPort al iniciar sesión.
+  - **Processes**: mostrar u ocultar la sección de procesos. Al ocultarla, el widget se acorta.
+- Ícono propio de RodriPort, con accesos directos en el menú Inicio y en el escritorio.
+- LibreHardwareMonitor arranca de forma más confiable:
+  - La tarea programada revisa cada 2 minutos y lo vuelve a abrir si no está corriendo, por ejemplo tras un inicio de sesión lento o si alguien lo cierra.
+  - El arranque se retrasa 15 segundos después de iniciar sesión.
+- El instalador quita el acceso directo de arranque propio de Rainmeter, para que el interruptor "Start with Windows" funcione de verdad.
+
 ## 1.6 — 11 de diciembre de 2026
 - Nuevo orden de las fichas de System: arriba CPU temp y CPU load, una al lado de la otra; abajo Memory a la izquierda y GPU a la derecha.
 
