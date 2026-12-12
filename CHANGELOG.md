@@ -1,5 +1,8 @@
 # Registro de cambios
 
+## 1.7.1 — 12 de diciembre de 2026
+- Botón **×** en la esquina superior derecha para cerrar el widget. Se ilumina al pasar el mouse. Para volver a abrirlo, usa el ícono de RodriPort en el menú Inicio o en el escritorio.
+
 ## 1.7 — 12 de diciembre de 2026
 - Nueva sección **Processes**: los 5 programas más activos, con su % de CPU y de RAM y el total de los cinco. Agrupa las ventanas de un mismo programa (por ejemplo, todas las de Chrome) y muestra su nombre legible.
 - Menú de clic derecho con dos interruptores:

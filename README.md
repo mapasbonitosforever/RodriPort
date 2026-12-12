@@ -8,13 +8,13 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 |---|---|
 | ![RodriPort en un desktop](docs/preview-desktop.png) | ![RodriPort en una laptop](docs/preview-laptop.png) |
 
-*Versión actual: 1.7. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
+*Versión actual: 1.7.1. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
 
 ## Qué muestra
 
 | Sección | Contenido |
 |---|---|
-| **Encabezado** | Nombre y versión, ciudad del clima |
+| **Encabezado** | Nombre y versión, ciudad del clima y botón × para cerrar el widget (se vuelve a abrir con el ícono de RodriPort) |
 | **Hora** | Reloj grande (12 o 24 h), fecha y una línea fina que avanza con los segundos |
 | **Clima** | Temperatura actual, condición, máxima y mínima, probabilidad de lluvia, sensación térmica, humedad, índice UV y atardecer |
 | **System** | Arriba CPU temp y CPU load; abajo memoria y GPU temp (o uso de GPU si no reporta temperatura). Cada uno con su barra |
@@ -48,7 +48,7 @@ Hay una sola versión del widget para desktop y laptop. Cada pocos segundos revi
 
 ### Opción 1: instalador automático (recomendado)
 
-1. Descarga [`dist/RodriPort-Instalador-1.7.zip`](dist/RodriPort-Instalador-1.7.zip) y descomprímelo.
+1. Descarga [`dist/RodriPort-Instalador-1.7.1.zip`](dist/RodriPort-Instalador-1.7.1.zip) y descomprímelo.
 2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
 
 El instalador:
@@ -68,7 +68,7 @@ Se puede ejecutar varias veces sin problema, porque salta lo que ya está instal
 
 Si ya tienes Rainmeter y LibreHardwareMonitor:
 
-1. Haz doble clic en [`dist/RodriPort_1.7.rmskin`](dist/RodriPort_1.7.rmskin).
+1. Haz doble clic en [`dist/RodriPort_1.7.1.rmskin`](dist/RodriPort_1.7.1.rmskin).
 2. La sección Processes, el ícono y el arranque con Windows necesitan el instalador. Sin él, el widget funciona y la sección Processes avisa que falta.
 3. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
 
