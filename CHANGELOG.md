@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## 1.8 — 20 de diciembre de 2026
+- Botón para abrir el **Administrador de tareas** de Windows, a la izquierda del ×. Es un pequeño monitor con una línea de pulso que se ilumina al pasar el mouse. También está en el menú de clic derecho como **Open Task Manager**.
+- El nombre de la ciudad se corre un poco a la izquierda para dejarle espacio al botón.
+
 ## 1.7.1 — 12 de diciembre de 2026
 - Botón **×** en la esquina superior derecha para cerrar el widget. Se ilumina al pasar el mouse. Para volver a abrirlo, usa el ícono de RodriPort en el menú Inicio o en el escritorio.
 
