@@ -90,6 +90,73 @@ function WeatherOffline()
   set('WxExtra', ''); set('WxColor', SKIN:GetVariable('TextLow'))
 end
 
+-- ---------------------------------------------------------------- fit to screen
+-- Shrinks the widget when it is taller than the free space above the taskbar, and moves it
+-- back inside that space when the taskbar (or a screen edge) covers part of it.
+local GAP = 6                 -- free pixels kept above and below
+local scale = 1
+local lastX, lastY = nil, nil
+
+local function screenVar(name) return tonumber((SKIN:ReplaceVariables('#' .. name .. '#'))) end
+
+-- Rainmeter 5 lets the user zoom a skin; 4.5 has no such variable and leaves the text as is.
+local function zoom() return tonumber((SKIN:ReplaceVariables('[$SkinZoomFactor]'))) or 1 end
+
+-- Free area (screen minus taskbar) of the monitor that holds the middle of the widget.
+local function workArea()
+  local cx = SKIN:GetX() + SKIN:GetW() * zoom() / 2
+  local cy = SKIN:GetY() + SKIN:GetH() * zoom() / 2
+  for n = 1, 8 do
+    local x, y = screenVar('SCREENAREAX@' .. n), screenVar('SCREENAREAY@' .. n)
+    local w, h = screenVar('SCREENAREAWIDTH@' .. n), screenVar('SCREENAREAHEIGHT@' .. n)
+    if x and y and w and h and cx >= x and cx < x + w and cy >= y and cy < y + h then
+      return screenVar('WORKAREAX@' .. n), screenVar('WORKAREAY@' .. n),
+             screenVar('WORKAREAWIDTH@' .. n), screenVar('WORKAREAHEIGHT@' .. n)
+    end
+  end
+  return screenVar('WORKAREAX'), screenVar('WORKAREAY'), screenVar('WORKAREAWIDTH'), screenVar('WORKAREAHEIGHT')
+end
+
+local function fullHeight()
+  return var('H') + var('ProcH') * var('ShowProcesses') - var('FanShift')
+end
+
+-- Picks the size. Returns true when it changed; the caller redraws.
+function FitScale()
+  local want = 1
+  if var('FitToScreen') == 1 then
+    local _, _, _, h = workArea()
+    if h and h > 0 then
+      want = clamp((h - 2 * GAP) / (fullHeight() * zoom()), var('MinScale') or 0.6, 1)
+      want = math.floor(want * 100) / 100
+    end
+  end
+  if want == scale then return false end
+  scale = want
+  set('Scale', scale)
+  RebuildSun()
+  return true
+end
+
+-- Runs every second. Waits until the widget has stayed put for a second, so it never fights a drag.
+local function fitPosition()
+  if var('FitToScreen') ~= 1 then return end
+  local x, y = SKIN:GetX(), SKIN:GetY()
+  local still = x == lastX and y == lastY
+  lastX, lastY = x, y
+  if not still then return end
+  local ax, ay, aw, ah = workArea()
+  if not (ax and ay and aw and ah) then return end
+  local w, h = var('W') * scale * zoom(), fullHeight() * scale * zoom()
+  local nx, ny = x, y
+  if x + w > ax + aw then nx = ax + aw - w - GAP end
+  if nx < ax then nx = ax end
+  if y + h > ay + ah then ny = ay + ah - h - GAP end
+  if ny < ay then ny = ay end
+  nx, ny = math.floor(nx), math.floor(ny)
+  if nx ~= x or ny ~= y then SKIN:Bang('!Move', tostring(nx), tostring(ny)) end
+end
+
 -- ---------------------------------------------------------------- sensors
 local CPU_TEMP_PRIORITY = {
   ['Core (Tctl/Tdie)']=1, ['CPU Package']=2, ['Package']=3, ['Core (Tdie)']=4,
@@ -106,6 +173,7 @@ local function setFanRows(n)
   end
   SKIN:Bang(n > 0 and '!ShowMeterGroup' or '!HideMeterGroup', 'FanHead')
   set('FanShift', n == 0 and 100 or (3 - n) * 26)
+  FitScale()
   SKIN:Bang('!UpdateMeter', '*'); SKIN:Bang('!Redraw')
 end
 
@@ -240,6 +308,8 @@ function Initialize()
 end
 
 function Update()
+  if FitScale() then SKIN:Bang('!UpdateMeter', '*'); SKIN:Bang('!Redraw') end
+  fitPosition()
   -- clock
   local t = os.date('*t')
   local h = t.hour
@@ -317,6 +387,7 @@ local BANDS = { -- lower bound, name
 local function band(el) for _, b in ipairs(BANDS) do if el >= b[1] then return b[2] end end end
 
 local Sun = { day = nil }
+function RebuildSun() Sun.day = nil end   -- the curve is redrawn at the new size on the next update
 
 local function utcOffset(t)
   local l, u = os.date('*t', t), os.date('!*t', t)
@@ -373,7 +444,7 @@ local function buildSunDay()
   for t = Sun.t0, Sun.t1, 300 do
     local el = sunElevation(t, lat, lon)
     local b = band(el)
-    local pt = string.format('%.1f,%.1f', sunX(t), sunY(el))
+    local pt = string.format('%.1f,%.1f', sunX(t) * scale, sunY(el) * scale)
     if not cur or cur.b ~= b then
       if cur then cur.pts[#cur.pts + 1] = pt end   -- share the boundary point
       cur = { b = b, pts = { pt } }

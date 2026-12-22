@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 1.9 — 22 de diciembre de 2026
+- El widget **se ajusta al espacio disponible**:
+  - Si la barra de tareas o un borde de la pantalla tapa una parte, se mueve hasta quedar completo a la vista.
+  - Si la pantalla es muy baja para mostrarlo entero, se encoge en proporción, hasta un mínimo de 60%.
+  - Se vuelve a ajustar solo al cambiar la resolución, la barra de tareas, el monitor, los ventiladores o la sección Processes.
+- Dos ajustes nuevos en `Variables.inc`: `FitToScreen` (1 = activado) y `MinScale` (tamaño mínimo).
+
 ## 1.8 — 20 de diciembre de 2026
 - Botón para abrir el **Administrador de tareas** de Windows, a la izquierda del ×. Es un pequeño monitor con una línea de pulso que se ilumina al pasar el mouse. También está en el menú de clic derecho como **Open Task Manager**.
 - El nombre de la ciudad se corre un poco a la izquierda para dejarle espacio al botón.

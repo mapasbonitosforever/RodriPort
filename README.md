@@ -8,7 +8,7 @@ Un widget de escritorio para Windows, liviano y siempre visible. Muestra la hora
 |---|---|
 | ![RodriPort en un desktop](docs/preview-desktop.png) | ![RodriPort en una laptop](docs/preview-laptop.png) |
 
-*Versión actual: 1.8. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
+*Versión actual: 1.9. Las imágenes son de muestra, con la fuente Barlow en lugar de Bahnschrift.*
 
 ## Qué muestra
 
@@ -34,7 +34,10 @@ Hay una sola versión del widget para desktop y laptop. Cada pocos segundos revi
 - **Ventiladores:** muestra solo tantas filas como ventiladores reales haya (hasta 3). Si el equipo no reporta ninguno, la sección Fans desaparece y el widget se acorta. Pasa en muchas laptops, por ejemplo la HP Laptop 15-dw3xxx.
 - **GPU:** con tarjeta dedicada (NVIDIA o AMD) muestra su temperatura. Con gráficos integrados que no tienen sensor de temperatura, como Intel UHD o Iris Xe, la ficha cambia a **GPU load**. El calor de esos gráficos ya está incluido en la CPU temp.
 - **CPU:** reconoce los nombres de sensores de AMD ("Core (Tctl/Tdie)") y de Intel ("CPU Package", "CPU Core #1"), tanto para la temperatura como para la potencia y los GHz.
+- **Pantalla:** se queda siempre en el espacio libre, sin meterse debajo de la barra de tareas. Si la barra tapa una parte, el widget se mueve; si no cabe entero, se encoge en proporción (hasta 60%). Se ajusta solo al cambiar de monitor, de resolución o de barra. Se apaga con `FitToScreen=0` en `Variables.inc`.
 - **Batería:** en un desktop sin batería muestra "AC".
+
+![RodriPort en una pantalla de 1080 de alto y en una de 768](docs/preview-ajuste.png)
 
 ## Cómo funciona
 
@@ -48,7 +51,7 @@ Hay una sola versión del widget para desktop y laptop. Cada pocos segundos revi
 
 ### Opción 1: instalador automático (recomendado)
 
-1. Descarga [`dist/RodriPort-Instalador-1.8.zip`](dist/RodriPort-Instalador-1.8.zip) y descomprímelo.
+1. Descarga [`dist/RodriPort-Instalador-1.9.zip`](dist/RodriPort-Instalador-1.9.zip) y descomprímelo.
 2. Haz doble clic en **Instalar-RodriPort.cmd** y acepta el permiso de administrador.
 
 El instalador:
@@ -68,7 +71,7 @@ Se puede ejecutar varias veces sin problema, porque salta lo que ya está instal
 
 Si ya tienes Rainmeter y LibreHardwareMonitor:
 
-1. Haz doble clic en [`dist/RodriPort_1.8.rmskin`](dist/RodriPort_1.8.rmskin).
+1. Haz doble clic en [`dist/RodriPort_1.9.rmskin`](dist/RodriPort_1.9.rmskin).
 2. La sección Processes, el ícono y el arranque con Windows necesitan el instalador. Sin él, el widget funciona y la sección Processes avisa que falta.
 3. En LibreHardwareMonitor, activa **Options → Remote Web Server → Run**. Si el servidor no responde, ve a **Options → Remote Web Server → Interface / Port**, elige `0.0.0.0` y vuelve a marcar **Run**.
 
